@@ -1,0 +1,85 @@
+# Pixi manifest for S-TYS. Pixi installs Python and every dependency from
+# conda-forge into a project-local environment (.pixi/), locked in pixi.lock.
+#
+#   pixi run test              # 26 tests
+#   pixi run examples          # the five example scripts
+#   pixi run calibrate-check   # rms misfit at the published parameters (11.17 MPa)
+#   pixi run reproduce-quick   # studies A to H of revision R1, about 3 min
+#   pixi run -e notebook lab   # Jupyter Lab with the quick-start notebook
+#
+# Install pixi: https://pixi.sh
+
+[workspace]
+name = "s-tys"
+version = "1.0.0"
+description = "System of thick yield surfaces (S-TYS): stress partitioning in heterostructured polycrystals"
+authors = ["Yan Beygelzimer", "Dmytro Orlov"]
+license = "MIT"
+license-file = "LICENSE"
+readme = "README.md"
+repository = "https://github.com/GITHUB_USER/s-tys"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
+
+# ---------------------------------------------------------------------------
+# Default environment: model, plots, paper scripts and tests
+# ---------------------------------------------------------------------------
+[dependencies]
+python = ">=3.9"
+numpy = ">=1.21"
+scipy = ">=1.8"
+matplotlib-base = ">=3.5"
+pytest = ">=7"
+
+[pypi-dependencies]
+# the package itself, editable: changes to src/thick_yield.py take effect at once
+s-tys = { path = ".", editable = true }
+
+[activation.env]
+MPLBACKEND = "Agg"          # scripts save PNG files and open no windows
+
+[tasks]
+test = { cmd = "python -m pytest", description = "Verification and interface tests" }
+selftest = { cmd = "python src/thick_yield.py", description = "Module self-test" }
+
+ex1 = "python examples/01_single_phase_taylor_factor.py"
+ex2 = "python examples/02_harmonic_structure_tension.py"
+ex3 = "python examples/03_thick_yield_surfaces.py"
+ex4 = "python examples/04_loading_paths.py"
+ex5 = "python examples/05_yield_locus_probe.py"
+examples = { depends-on = ["ex1", "ex2", "ex3", "ex4", "ex5"], description = "Run all example scripts; output in examples/output/" }
+examples-quick = { cmd = "python examples/01_single_phase_taylor_factor.py && python examples/02_harmonic_structure_tension.py && python examples/03_thick_yield_surfaces.py && python examples/04_loading_paths.py && python examples/05_yield_locus_probe.py", env = { STYS_QUICK = "1" }, description = "Examples with fewer realisations, as in CI" }
+
+calibrate-check = { cmd = "python paper/calibrate_voce.py check", description = "Misfit at the published parameters" }
+calibrate = { cmd = "python paper/calibrate_voce.py grid && python paper/calibrate_voce.py refine", description = "Full identification, up to about 1 h" }
+production = { cmd = "python paper/production_v2.py", description = "Production run of the submitted version, about 25 s" }
+reproduce-quick = { cmd = "python paper/revision_simulations.py --quick", description = "Studies A to H with 3 realisations, about 3 min" }
+reproduce = { cmd = "python paper/revision_simulations.py", description = "Studies A to H as reported, about 25 min" }
+
+check = { depends-on = ["test", "examples-quick", "calibrate-check"], description = "Everything the CI workflow runs" }
+
+# ---------------------------------------------------------------------------
+# Optional features
+# ---------------------------------------------------------------------------
+[feature.notebook.dependencies]
+jupyterlab = "*"
+ipykernel = "*"
+
+[feature.notebook.tasks]
+lab = { cmd = "jupyter lab examples/quickstart.ipynb", description = "Open the quick-start notebook" }
+
+[feature.build.dependencies]
+python-build = "*"
+
+[feature.build.tasks]
+build-wheel = { cmd = "python -m build", description = "Write the sdist and wheel to dist/" }
+
+# Oldest supported Python, to check compatibility
+[feature.py39.dependencies]
+python = "3.9.*"
+
+[environments]
+default = { solve-group = "default" }
+notebook = { features = ["notebook"], solve-group = "default" }
+build = { features = ["build"], solve-group = "default" }
+py39 = { features = ["py39"], no-default-feature = false }

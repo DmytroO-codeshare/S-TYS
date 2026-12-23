@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "s-tys"
+version = "1.1.0"
+description = "System of thick yield surfaces (S-TYS): a hierarchical cellular automata model of stress partitioning in heterostructured polycrystals"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Yan Beygelzimer" },
+    { name = "Dmytro Orlov" },
+]
+keywords = [
+    "crystal plasticity",
+    "polycrystal",
+    "heterostructured materials",
+    "harmonic structure",
+    "thick yield surface",
+    "back stress",
+    "self-consistent model",
+    "cellular automata",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy>=1.21"]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.5"]
+paper = ["scipy>=1.8", "matplotlib>=3.5"]
+test = ["pytest>=7", "scipy>=1.8"]
+notebook = ["matplotlib>=3.5", "jupyter"]
+all = ["scipy>=1.8", "matplotlib>=3.5", "pytest>=7", "jupyter"]
+
+[project.urls]
+Homepage = "https://github.com/DmytroO-codeshare/s-tys"
+Documentation = "https://github.com/DmytroO-codeshare/s-tys/blob/main/docs/USER_GUIDE.md"
+"Web app" = "https://dmytroo-codeshare.github.io/s-tys/app/"
+Issues = "https://github.com/DmytroO-codeshare/s-tys/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+py-modules = ["STYS"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

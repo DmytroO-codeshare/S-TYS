@@ -1,0 +1,7 @@
+# Minimum to run the model and the examples
+numpy>=1.21
+matplotlib>=3.5
+# Needed only for paper/revision_simulations.py and paper/calibrate_voce.py
+scipy>=1.8
+# Needed only for the tests
+pytest>=7

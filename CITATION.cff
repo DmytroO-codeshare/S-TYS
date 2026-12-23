@@ -1,0 +1,75 @@
+# Citation metadata, read by GitHub ("Cite this repository").
+# Zenodo reads .zenodo.json instead; keep the two files in step.
+# After Zenodo assigns DOIs, add them under "identifiers" (see docs/PUBLISHING.md).
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper and the software as below."
+title: "S-TYS: system of thick yield surfaces for heterostructured polycrystals"
+version: 1.1.0
+date-released: "2026-12-23"
+license: MIT
+repository-code: "https://github.com/DmytroO-codeshare/s-tys"
+url: "https://dmytroo-codeshare.github.io/s-tys/app/"
+abstract: >-
+  Hierarchical cellular automata model of a ductile polycrystal with
+  rate-sensitive crystallographic slip and a self-consistent (Kroner-type)
+  grain interaction, in Python and as a browser app. It computes the thick
+  yield surfaces and internal stress clouds of the constituents of
+  heterostructured materials, the stress partitioning between them and the
+  hetero-deformation-induced back stress. Includes the calibration and
+  simulation scripts of Beygelzimer and Orlov, Scripta Materialia (under
+  review).
+keywords:
+  - crystal plasticity
+  - heterostructured materials
+  - harmonic structure
+  - thick yield surface
+  - back stress
+  - self-consistent model
+authors:
+  - family-names: Beygelzimer
+    given-names: Yan
+    orcid: "https://orcid.org/0000-0002-1321-8565"
+    affiliation: "Donetsk Institute for Physics and Engineering named after O.O. Galkin, National Academy of Sciences of Ukraine"
+  - family-names: Orlov
+    given-names: Dmytro
+    orcid: "https://orcid.org/0000-0002-1115-4609"
+    affiliation: "Faculty of Engineering (LTH), Lund University, Sweden"
+    email: dmytro@lbmsweden.com
+preferred-citation:
+  type: article
+  title: "System of Thick Yield Surfaces for Architecting Rheology in Heterostructured Materials"
+  authors:
+    - family-names: Beygelzimer
+      given-names: Yan
+      orcid: "https://orcid.org/0000-0002-1321-8565"
+    - family-names: Orlov
+      given-names: Dmytro
+      orcid: "https://orcid.org/0000-0002-1115-4609"
+  journal: "Scripta Materialia"
+  year: 2026
+  notes: "Under review, manuscript SMM-26-1289."
+references:
+  - type: article
+    title: "The thick yield surface: idea and approach for investigating its structure"
+    authors:
+      - family-names: Beygelzimer
+        given-names: Yan E.
+      - family-names: Spuskanyuk
+        given-names: Alexander V.
+    journal: "Philosophical Magazine A"
+    volume: 79
+    start: 2437
+    end: 2459
+    year: 1999
+    doi: "10.1080/01418619908214293"
+  - type: article
+    title: "Stress partitioning in harmonic structure materials at the early stages of tensile loading studied in situ by synchrotron X-ray diffraction"
+    authors:
+      - family-names: Sjögren-Levin
+        given-names: Elis
+      - name: "et al."
+    journal: "Scripta Materialia"
+    volume: 226
+    start: 115186
+    year: 2023
+    doi: "10.1016/j.scriptamat.2022.115186"

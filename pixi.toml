@@ -1,23 +1,24 @@
 # Pixi manifest for S-TYS. Pixi installs Python and every dependency from
 # conda-forge into a project-local environment (.pixi/), locked in pixi.lock.
 #
-#   pixi run test              # 26 tests
+#   pixi run test              # 33 tests (the web-app test needs Node.js)
 #   pixi run examples          # the five example scripts
 #   pixi run calibrate-check   # rms misfit at the published parameters (11.17 MPa)
 #   pixi run reproduce-quick   # studies A to H of revision R1, about 3 min
 #   pixi run -e notebook lab   # Jupyter Lab with the quick-start notebook
+#   pixi run web               # the web app at http://localhost:8000/app/
 #
 # Install pixi: https://pixi.sh
 
 [workspace]
 name = "s-tys"
-version = "1.0.0"
+version = "1.1.0"
 description = "System of thick yield surfaces (S-TYS): stress partitioning in heterostructured polycrystals"
 authors = ["Yan Beygelzimer", "Dmytro Orlov"]
 license = "MIT"
 license-file = "LICENSE"
 readme = "README.md"
-repository = "https://github.com/GITHUB_USER/s-tys"
+repository = "https://github.com/DmytroO-codeshare/s-tys"
 channels = ["conda-forge"]
 platforms = ["linux-64", "osx-arm64", "osx-64", "win-64"]
 
@@ -30,9 +31,10 @@ numpy = ">=1.21"
 scipy = ">=1.8"
 matplotlib-base = ">=3.5"
 pytest = ">=7"
+nodejs = ">=18"              # runs the web-app model in tests/test_web_app.py
 
 [pypi-dependencies]
-# the package itself, editable: changes to src/thick_yield.py take effect at once
+# the package itself, editable: changes to src/STYS.py take effect at once
 s-tys = { path = ".", editable = true }
 
 [activation.env]
@@ -40,7 +42,7 @@ MPLBACKEND = "Agg"          # scripts save PNG files and open no windows
 
 [tasks]
 test = { cmd = "python -m pytest", description = "Verification and interface tests" }
-selftest = { cmd = "python src/thick_yield.py", description = "Module self-test" }
+selftest = { cmd = "python src/STYS.py", description = "Module self-test" }
 
 ex1 = "python examples/01_single_phase_taylor_factor.py"
 ex2 = "python examples/02_harmonic_structure_tension.py"
@@ -55,6 +57,11 @@ calibrate = { cmd = "python paper/calibrate_voce.py grid && python paper/calibra
 production = { cmd = "python paper/production_v2.py", description = "Production run of the submitted version, about 25 s" }
 reproduce-quick = { cmd = "python paper/revision_simulations.py --quick", description = "Studies A to H with 3 realisations, about 3 min" }
 reproduce = { cmd = "python paper/revision_simulations.py", description = "Studies A to H as reported, about 25 min" }
+
+two-level = { cmd = "python paper/two_level_and_robustness.py", description = "Two-level hierarchy, shared hardening law, plastic accommodation, lattice strain" }
+figures = { cmd = "python paper/make_figures.py", description = "Data figures of the paper, output in paper/figures/" }
+
+web = { cmd = "python -m http.server 8000 --directory docs", description = "Serve the web app at http://localhost:8000/app/" }
 
 check = { depends-on = ["test", "examples-quick", "calibrate-check"], description = "Everything the CI workflow runs" }
 

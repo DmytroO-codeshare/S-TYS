@@ -1,8 +1,9 @@
 """
-thick_yield.py
-==============
-Cellular-automata model of a ductile polycrystal and the "thick yield surface"
-(TLS) / "cloud of internal stresses" (ISC) concepts.
+STYS.py  (package s-tys, version 1.1.0)
+=======================================
+Cellular-automata model of a ductile polycrystal: the system of thick yield
+surfaces (S-TYS) and the internal stress clouds (ISC) of its constituents.
+In earlier versions this file was called STYS.py.
 
 Implementation of:
   Y.E. Beygelzimer, A.V. Spuskanyuk, "The thick yield surface: idea and
@@ -37,6 +38,20 @@ the ISC is the set of stress points of all simple cells.
 
 from __future__ import annotations
 import numpy as np
+
+__version__ = "1.1.0"
+
+# Colours and symbols, the same as in the figures of the paper:
+# CG blue circles, UFG orange triangles, macroscopic stress black squares,
+# separation of the cloud centroids purple.  Blue and orange stay apart under
+# the common forms of colour-vision deficiency.
+PALETTE = {
+    'cg': '#0072B2', 'cg_band': '#CFE4F2',
+    'ufg': '#D55E00', 'ufg_band': '#F8E0D0',
+    'macro': '#1A1A1A', 'dsigma': '#6A3D9A',
+    'slip': '#8A97A8',
+}
+MARKERS = {'cg': 'o', 'ufg': '^', 'macro': 's', 'dsigma': 'D'}
 
 # ----------------------------------------------------------------------------
 # Slip-system catalogues (crystal frame; m = plane normal, s = slip direction)
@@ -245,6 +260,28 @@ class CellularPolycrystal:
     Hierarchical cellular model. depth=1: RVE + n_sub simple grains.
     depth=2 with fractal_fraction>0: some first-level cells are complex and
     contain n_sub sub-grains each (self-similar structure, fig. 1c / fig. 2).
+
+    With depth=2 the arrangement of the two constituents is set by `topology`:
+      'random'     : UFG grains drawn at random from all simple cells (default);
+      'core-shell' : UFG grains are first-level cells (the skeleton), CG grains
+                     are the sub-grains of the complex first-level cells
+                     (the cores); fractal_fraction is then 1 - ufg_fract;
+      'units'      : every first-level cell is a structural unit that holds
+                     the same share ufg_fract of UFG sub-grains.
+    `plastic_accom=True` replaces Kroener's elastic accommodation by the
+    secant plastic accommodation of Berveiller and Zaoui, see
+    accommodation_factor().
+
+    `a_accom2` is the accommodation factor of a sub-grain inside its parent
+    cell; None = the same as a_accom.
+
+    Note.  The interaction law is linear.  If both levels have the same
+    accommodation modulus L, the level-1 terms cancel,
+        s_grain = s_RVE + L (e_RVE - e_cell) + L (e_cell - e_grain)
+                = s_RVE + L (e_RVE - e_grain),
+    and a two-level aggregate behaves exactly as a one-level aggregate of the
+    same grains.  Topology then changes nothing but the sampling; it acts
+    only through a_accom2 != a_accom.
     """
 
     def __init__(self, crystal="FCC", n_sub=27, depth=1, fractal_fraction=0.0,
@@ -257,7 +294,8 @@ class CellularPolycrystal:
                  hardening='linear',
                  C1_cg=None, C2_cg=None, C1_ufg=None, C2_ufg=None,
                  theta_cg=None, theta_ufg=None,
-                 gsat_cg=None, gsat_ufg=None):
+                 gsat_cg=None, gsat_ufg=None,
+                 topology='random', a_accom2=None, plastic_accom=False):
         """
         Stresses in MPa; m_rot, theta_c in MPa*m; l_unit in m.
 
@@ -309,10 +347,22 @@ class CellularPolycrystal:
         self.crss_ratio = ratio
 
         # --- build hierarchy (parent index per cell; cell 0 = RVE) ---------
+        if topology not in ('random', 'core-shell', 'units'):
+            raise ValueError("topology must be 'random', 'core-shell' or 'units'")
+        if topology != 'random' and (depth < 2 or not 0 < ufg_fract < 1):
+            raise ValueError("topology='%s' needs depth=2 and 0 < ufg_fract < 1" % topology)
+        self.topology = topology
         parents, levels, simple = [-1], [0], [False]
+        if topology == 'core-shell':                  # exact number of UFG cells
+            shell = self.rng.permutation(n_sub) < int(round(ufg_fract * n_sub))
         for i in range(n_sub):
             parents.append(0); levels.append(1)
-            cplx = depth >= 2 and self.rng.random() < fractal_fraction
+            if topology == 'core-shell':
+                cplx = not shell[i]
+            elif topology == 'units':
+                cplx = True
+            else:
+                cplx = depth >= 2 and self.rng.random() < fractal_fraction
             simple.append(not cplx)
         first = list(range(1, n_sub + 1))
         for i in first:
@@ -335,9 +385,12 @@ class CellularPolycrystal:
         # --- material / model parameters -----------------------------------
         b = 2 * (4 - 5 * nu) / (15 * (1 - nu))
         self.M = 2 * a_accom * mu * (1 - b)           # effective modulus, MPa
+        self.M2 = self.M if a_accom2 is None else 2 * a_accom2 * mu * (1 - b)
+        self.M_cell = np.where(self.level == 2, self.M2, self.M)[:, None, None]
         self.mu, self.nu = mu, nu
         self.tau_c0, self.C1, self.C2 = tau_c0, C1, C2
         self.eta, self.gdot0 = eta, gdot0
+        self.plastic_accom = bool(plastic_accom)
         self.rotations, self.m_rot, self.theta_c, self.l_unit = rotations, m_rot, theta_c, l_unit
 
         # --- state ----------------------------------------------------------
@@ -360,8 +413,15 @@ class CellularPolycrystal:
         if ufg_fract > 0:
             k1 = tau_c0 if tau_ufg is None else tau_ufg
             k2 = tau_c0 if tau_cg is None else tau_cg
-            n_ufg = int(round(ufg_fract * ns))
-            pick = self.rng.permutation(ns)[:n_ufg]
+            if topology == 'core-shell':
+                pick = np.where(self.level[self.sidx] == 1)[0]
+            elif topology == 'units':
+                k = int(round(ufg_fract * n_sub))
+                pick = np.concatenate([j * n_sub + self.rng.permutation(n_sub)[:k]
+                                       for j in range(n_sub)])
+            else:
+                n_ufg = int(round(ufg_fract * ns))
+                pick = self.rng.permutation(ns)[:n_ufg]
             self.tc0_grain[:] = k2
             self.tc0_grain[pick] = k1
             self.is_ufg[pick] = True
@@ -370,14 +430,13 @@ class CellularPolycrystal:
         self.hardening = str(hardening).lower()
         if self.hardening not in ('linear', 'voce'):
             raise ValueError("hardening must be 'linear' or 'voce'")
-        pick_cg = ~self.is_ufg
         self.C1 = np.where(self.is_ufg,
                            C1 if C1_ufg is None else C1_ufg,
                            C1 if C1_cg is None else C1_cg)[:, None]
         self.C2 = np.where(self.is_ufg,
                            C2 if C2_ufg is None else C2_ufg,
                            C2 if C2_cg is None else C2_cg)[:, None]
-        d_th = 1.0 if theta_cg is None and theta_ufg is None else 1.0
+        d_th = 1.0
         self.theta_h = np.where(self.is_ufg,
                                 d_th if theta_ufg is None else theta_ufg,
                                 d_th if theta_cg is None else theta_cg)[:, None]
@@ -398,6 +457,9 @@ class CellularPolycrystal:
         self.epq_grain = np.zeros(ns)                 # per-grain eq. plastic strain
         self.time = 0.0
         self._lvl_order = np.argsort(self.level)
+        # complex cells, deepest first, and cells of each level (for step)
+        self._complex = [i for i in self._lvl_order[::-1] if len(self.children[i])]
+        self._by_level = [np.where(self.level == q)[0] for q in range(1, self.level.max() + 1)]
 
     # ------------------------------------------------------------------ core
     def step(self, dsig0, dt):
@@ -408,18 +470,16 @@ class CellularPolycrystal:
         which is exact for the linear interaction law and numerically stable.
         """
         # ---- movement upwards: plastic strain of complex cells (eq. 8) ----
-        for i in self._lvl_order[::-1]:
-            ch = self.children[i]
-            if len(ch):
-                self.Ep[i] = self.Ep[ch].mean(axis=0)
+        for i in self._complex:
+            self.Ep[i] = self.Ep[self.children[i]].mean(axis=0)
 
         # ---- movement downwards: distribute stresses (eq. 10, integrated) --
         self.sigma[0] = self.sigma[0] + dsig0
-        for i in self._lvl_order:
-            p = self.parent[i]
-            if p < 0:
-                continue
-            self.sigma[i] = self.sigma[p] + self.M * (self.Ep[p] - self.Ep[i])
+        fac = self.accommodation_factor() if self.plastic_accom else None
+        for c in self._by_level:
+            p = self.parent[c]
+            L = self.M_cell[c] if fac is None else fac * self.M_cell[c]
+            self.sigma[c] = self.sigma[p] + L * (self.Ep[p] - self.Ep[c])
 
         # ---- simple cells: crystallographic slip (vectorised) -------------
         S = self.sigma[self.sidx].copy()
@@ -457,11 +517,10 @@ class CellularPolycrystal:
                       self._hard_factor(tot))
 
         # ---- movement upwards: averaging (eq. 8) ---------------------------
-        for i in self._lvl_order[::-1]:
+        for i in self._complex:
             ch = self.children[i]
-            if len(ch):
-                self.D[i] = self.D[ch].mean(axis=0)
-                self.Wp[i] = self.Wp[ch].mean(axis=0)
+            self.D[i] = self.D[ch].mean(axis=0)
+            self.Wp[i] = self.Wp[ch].mean(axis=0)
 
         # ---- rotations & moment relaxation (eqs. 12-25) --------------------
         if self.rotations:
@@ -480,6 +539,16 @@ class CellularPolycrystal:
         self.eps_p += dEp
         self.eps_p_eq += vm_eq_strain(dEp)            # accumulated, eq. (30)
         self.time += dt
+
+    def accommodation_factor(self):
+        """Secant plastic-accommodation factor of Berveiller and Zaoui (1978)
+        for the current state: 1 / (1 + 1.5 mu eps / sigma), with eps and sigma
+        the von Mises plastic strain and stress of the RVE.  It multiplies L in
+        eq. (10) when plastic_accom=True; Kroener's elastic accommodation,
+        used in the paper, corresponds to 1."""
+        s = self.sigma[0] - np.eye(3) * np.trace(self.sigma[0]) / 3
+        s = float(np.sqrt(1.5 * np.tensordot(s, s)))
+        return 1.0 / (1.0 + 1.5 * self.mu * vm_eq_strain(self.Ep[0]) / s) if s > 1.0 else 1.0
 
     def step_hard(self, deps0, dt):
         """One step under 'hard' loading (eq. 26): deps0 = full strain increment."""
@@ -564,6 +633,28 @@ class CellularPolycrystal:
                 break
         return np.array(pts)
 
+    # ------------------------------------------------------ volume weights
+    def grain_weights(self, mask=None):
+        """Volume fractions of the grains (of a subset), normalised to 1."""
+        w = self.weight[self.sidx]
+        w = w if mask is None else w[np.asarray(mask, bool)]
+        return w / w.sum()
+
+    def class_mean(self, values, mask):
+        """Volume-weighted mean of a per-grain quantity over a grain subset."""
+        mask = np.asarray(mask, bool)
+        v = np.asarray(values)[mask]
+        w = self.weight[self.sidx][mask]
+        if np.ptp(w) < 1e-15:                         # equal grains (depth=1)
+            return v.mean(axis=0)
+        return np.tensordot(w / w.sum(), v, axes=1)
+
+    def separation_tensor(self):
+        """D = <sigma>_UFG - <sigma>_CG (3x3, MPa), volume-weighted means.
+        Its von Mises magnitude is the separation of the two stress clouds."""
+        S = self.sigma[self.sidx]
+        return self.class_mean(S, self.is_ufg) - self.class_mean(S, ~self.is_ufg)
+
     def yield_lines(self):
         """
         The 'thick yield surface': for every slip system of every simple cell,
@@ -639,7 +730,7 @@ class CellularPolycrystal:
                     95th rather than the maximum keeps one very hard
                     orientation from inflating the band.
 
-        Returns ((xi, yi), (xo, yo)) — inner envelope = locus at which the
+        Returns ((xi, yi), (xo, yo)): inner envelope = locus at which the
         FIRST grain of the subset yields; outer envelope = locus at which the
         subset has yielded throughout.  The annulus between them is the thick
         yield surface.
@@ -657,7 +748,14 @@ class CellularPolycrystal:
         r = np.where(proj > 1e-9, T[None, :] / np.maximum(proj, 1e-12), np.inf)
         per = np.stack([r[:, G == g].min(1) for g in np.unique(G)], 1)
         ri = per.min(1)
-        ro = np.percentile(per, pct_outer, axis=1)
+        wg = self.weight[self.sidx][np.unique(G)]
+        if np.ptp(wg) < 1e-15:                        # equal grains
+            ro = np.percentile(per, pct_outer, axis=1)
+        else:                                         # percentile of the volume
+            o = np.argsort(per, axis=1)
+            cw = np.cumsum(wg[o], axis=1) / wg.sum()
+            k = np.minimum((cw < pct_outer / 100.0 - 1e-12).sum(1), per.shape[1] - 1)
+            ro = np.take_along_axis(per, o, 1)[np.arange(len(per)), k]
         c, s = np.cos(th), np.sin(th)
         return (ri * c, ri * s), (ro * c, ro * s)
 
@@ -709,11 +807,15 @@ class CellularPolycrystal:
             for name, mask in (('cg', ~u), ('ufg', u)):
                 pts = p[mask]
                 out[name] = {'n': int(mask.sum()),
-                             'eps_p': float(self.epq_grain[mask].mean()),
+                             'volume_fraction': float(self.weight[self.sidx][mask].sum()),
+                             'eps_p': float(self.class_mean(self.epq_grain, mask)),
                              'diam': _diam(pts),
-                             'centroid': (float(pts[:, 0].mean()), float(pts[:, 1].mean()))}
+                             'centroid': tuple(float(x) for x in self.class_mean(p, mask))}
             c1 = np.array(out['cg']['centroid']); c2 = np.array(out['ufg']['centroid'])
             out['centroid_dist'] = float(np.hypot(*(c1 - c2)))
+            D = self.separation_tensor()
+            Dd = D - np.eye(3) * np.trace(D) / 3
+            out['separation_vm'] = float(np.sqrt(1.5 * np.tensordot(Dd, Dd)))
             dd = np.hypot(p[~u][:, None, 0] - p[u][None, :, 0],
                           p[~u][:, None, 1] - p[u][None, :, 1])
             out['pair_nearest'] = float(dd.min())
@@ -791,7 +893,7 @@ class CellularPolycrystal:
                 json.dump({'stats': st, 'grains': rows}, f, indent=1)
         else:
             with open(path, 'w') as f:
-                f.write('# thick_yield export\n')
+                f.write('# STYS export\n')
                 for k, v in st.items():
                     f.write(f'# {k}: {v}\n')
                 keys = list(rows[0].keys())
@@ -801,7 +903,7 @@ class CellularPolycrystal:
         return path
 
     def isc_diameter(self):
-        """Diameter of the ISC in the (sig_xx, sig_yy) section, MPa — a
+        """Diameter of the ISC in the (sig_xx, sig_yy) section, MPa: a
         quantitative measure of the internal micro-stresses."""
         p = self.isc_points()[:, :2]
         if len(p) < 2:
@@ -814,8 +916,8 @@ class CellularPolycrystal:
         return float(d)
 
 
-def plot_tls_isc(m, ax, lim=None, title='', show_lines=True, show_legend=True,
-                 line_color='steelblue', fontsize=None, load_angle=None,
+def plot_tys_isc(m, ax, lim=None, title='', show_lines=True, show_legend=True,
+                 line_color=PALETTE['slip'], fontsize=None, load_angle=None,
                  cluster_readouts=True):
     """
     Draw the thick yield surface (slip-plane line pairs) and the ISC of model
@@ -823,7 +925,7 @@ def plot_tls_isc(m, ax, lim=None, title='', show_lines=True, show_legend=True,
 
     lim         : +/- axis range in MPa; None = auto-rescale to include all
                   calculated data points (ISC, RVE point, line network scale).
-    show_lines  : on/off visibility of the slip-plane pairs (TLS network).
+    show_lines  : on/off visibility of the slip-plane pairs (TYS network).
     show_legend : on/off visibility of the legend.
     line_color  : user-controllable colour of the slip-plane pairs.
     fontsize    : user-controllable font size for labels/legend (None=rcParams).
@@ -861,12 +963,12 @@ def plot_tls_isc(m, ax, lim=None, title='', show_lines=True, show_legend=True,
                 cols.append(base + (min(9 * w, .30),))
         ax.add_collection(LineCollection(segs, linewidths=lws, colors=cols, zorder=1))
     ufg = getattr(m, 'is_ufg', np.zeros(len(p), bool))
-    ax.plot(p[~ufg, 0], p[~ufg, 1], 'o', ms=3.5, c='crimson', zorder=5,
+    ax.plot(p[~ufg, 0], p[~ufg, 1], 'o', ms=3.5, c=PALETTE['cg'], zorder=5,
             label='ISC (CG grains)' if ufg.any() else 'ISC (grains)')
     if ufg.any():
-        ax.plot(p[ufg, 0], p[ufg, 1], '^', ms=4.5, c='orange', zorder=6,
+        ax.plot(p[ufg, 0], p[ufg, 1], '^', ms=4.5, c=PALETTE['ufg'], zorder=6,
                 label='ISC (UFG grains)')
-    ax.plot(s0[0, 0], s0[1, 1], 's', ms=8, c='k', zorder=7, label='RVE stress')
+    ax.plot(s0[0, 0], s0[1, 1], 's', ms=8, c=PALETTE['macro'], zorder=7, label='macroscopic stress')
     # ---- read-outs in the legend area (symbols keep the diagram colours) ---
     st = m.cluster_stats(load_angle)
     ax.plot([], [], ' ', label=rf'$\varepsilon_p$ = {st["eps_p"]:.4f}   '
@@ -878,14 +980,14 @@ def plot_tls_isc(m, ax, lim=None, title='', show_lines=True, show_legend=True,
                     f'⌀={c["diam"]:.0f} c=({c["centroid"][0]:.0f},{c["centroid"][1]:.0f})')
         ax.plot([], [], ' ', label=f'Δcentroids={st["centroid_dist"]:.0f} '
                 f'near={st["pair_nearest"]:.0f} far={st["pair_furthest"]:.0f} MPa')
-        for nm, key, col in (('CG', 'cross_cg', 'crimson'), ('UFG', 'cross_ufg', 'orange')):
+        for nm, key, col in (('CG', 'cross_cg', PALETTE['cg']), ('UFG', 'cross_ufg', PALETTE['ufg'])):
             if st.get(key):
                 x, y = st[key]
                 ax.plot(x, y, 'x', ms=9, mew=2, c=col, zorder=8,
                         label=f'{nm} yield crossing ({x:.0f},{y:.0f})')
     elif st.get('cross_all'):
         x, y = st['cross_all']
-        ax.plot(x, y, 'x', ms=9, mew=2, c='crimson', zorder=8,
+        ax.plot(x, y, 'x', ms=9, mew=2, c=PALETTE['cg'], zorder=8,
                 label=f'yield crossing ({x:.0f},{y:.0f})')
     ax.set_xlim(-lim, lim); ax.set_ylim(-lim, lim); ax.set_aspect('equal')
     ax.axhline(0, c='gray', lw=.5); ax.axvline(0, c='gray', lw=.5)
@@ -896,6 +998,9 @@ def plot_tls_isc(m, ax, lim=None, title='', show_lines=True, show_legend=True,
     if show_legend:
         ax.legend(loc='upper right', fontsize=fs * 0.85)
     return lim
+
+
+plot_tls_isc = plot_tys_isc                       # name used up to version 1.0.0
 
 
 def plt_rc(key, default):
@@ -909,7 +1014,7 @@ def plt_rc(key, default):
 def plot_pole_figure(m, ax, pole=(1, 1, 1), one_per_grain=True, fontsize=None):
     """
     Discrete direct pole figure (stereographic projection, one datapoint per
-    grain if one_per_grain). CG grains red, UFG grains orange.
+    grain if one_per_grain). CG blue circles, UFG orange triangles.
     """
     fs = fontsize if fontsize is not None else plt_rc('font.size', 9)
     th = np.linspace(0, 2 * np.pi, 200)
@@ -917,9 +1022,9 @@ def plot_pole_figure(m, ax, pole=(1, 1, 1), one_per_grain=True, fontsize=None):
     ax.plot([-1, 1], [0, 0], c='gray', lw=.4); ax.plot([0, 0], [-1, 1], c='gray', lw=.4)
     X, Y, G = m.pole_figure_points(pole, one_per_grain)
     u = m.is_ufg[G]
-    ax.plot(X[~u], Y[~u], 'o', ms=4, c='crimson', label='CG' if u.any() else 'grains')
+    ax.plot(X[~u], Y[~u], 'o', ms=4, c=PALETTE['cg'], label='CG' if u.any() else 'grains')
     if u.any():
-        ax.plot(X[u], Y[u], '^', ms=5, c='orange', label='UFG')
+        ax.plot(X[u], Y[u], '^', ms=5, c=PALETTE['ufg'], label='UFG')
         ax.legend(fontsize=fs * 0.85, loc='lower right')
     lab = '{' + ''.join(str(int(x)) for x in pole) + '}' if m.crystal != 'HCP' else str(pole)
     ax.set_title(f'{lab} pole figure ({m.crystal}), discrete', fontsize=fs)
@@ -958,9 +1063,9 @@ def plot_ipf(m, ax, axis=(0, 0, 1), fontsize=None):
             ax.text(x, y, txt, fontsize=fs * 0.9)
     X, Y = m.ipf_points(axis)
     u = m.is_ufg
-    ax.plot(X[~u], Y[~u], 'o', ms=4, c='crimson', label='CG' if u.any() else 'grains')
+    ax.plot(X[~u], Y[~u], 'o', ms=4, c=PALETTE['cg'], label='CG' if u.any() else 'grains')
     if u.any():
-        ax.plot(X[u], Y[u], '^', ms=5, c='orange', label='UFG')
+        ax.plot(X[u], Y[u], '^', ms=5, c=PALETTE['ufg'], label='UFG')
         ax.legend(fontsize=fs * 0.85, loc='upper left')
     ax.set_title(f'IPF of axis {tuple(axis)} ({m.crystal}), one point per grain',
                  fontsize=fs)
@@ -984,7 +1089,7 @@ def plot_ipf(m, ax, axis=(0, 0, 1), fontsize=None):
 # is enough.  Per-grain overrides go through the `grain_styles` argument.
 
 def default_style():
-    """A fresh, fully-populated style dictionary — edit and pass to plot_cs_tys."""
+    """A fresh, fully-populated style dictionary; edit and pass to plot_cs_tys."""
     def _class(color, fill, marker, label):
         return {
             'label': label,
@@ -1003,27 +1108,27 @@ def default_style():
                 'edgecolor': 'none', 'edgewidth': 0.0, 'alpha': 0.85, 'zorder': 4,
             },
             'centroid': {                  # centroid of the cloud
-                'show': True, 'marker': marker, 'size': 5.5, 'color': 'k',
-                'facecolor': 'none', 'lw': 1.0, 'zorder': 6,
+                'show': True, 'marker': marker, 'size': 6.0, 'color': color,
+                'facecolor': 'w', 'lw': 1.2, 'zorder': 8,
             },
         }
 
     return {
-        'cg': _class('#C0392B', '#F6D0CB', 'o', 'CG grains'),
-        'ufg': _class('#E08214', '#FCE3C4', '^', 'UFG grains'),
-        'mean': {'show': True, 'marker': 's', 'size': 4.6, 'color': '#2C3E50',
+        'cg': _class(PALETTE['cg'], PALETTE['cg_band'], MARKERS['cg'], 'CG grains'),
+        'ufg': _class(PALETTE['ufg'], PALETTE['ufg_band'], MARKERS['ufg'], 'UFG grains'),
+        'mean': {'show': True, 'marker': 's', 'size': 4.6, 'color': PALETTE['macro'],
                  'edgecolor': 'w', 'edgewidth': 0.6, 'zorder': 7,
-                 'label': 'mean (macroscopic) stress'},
-        'arrow': {'show': True, 'color': '0.2', 'lw': 0.8, 'style': '<->',
+                 'label': 'macroscopic stress'},
+        'arrow': {'show': True, 'color': PALETTE['dsigma'], 'lw': 1.1, 'style': '->',
                   'zorder': 5},
-        'slip_lines': {'show': False, 'color': 'steelblue', 'lw': 0.4,
+        'slip_lines': {'show': False, 'color': PALETTE['slip'], 'lw': 0.4,
                        'alpha': 0.05, 'zorder': 0,
                        'which': 'all'},     # 'all' | 'cg' | 'ufg'
         'axes': {'lim': None, 'equal': True, 'grid': True,
                  'grid_color': '0.85', 'grid_lw': 0.5,
                  'xlabel': r'$\sigma_{xx}$, MPa',
                  'ylabel': r'$\sigma_{yy}$, MPa'},
-        'annotation': {'dsigma': True, 'fontsize': 6.4, 'color': 'k',
+        'annotation': {'dsigma': True, 'fontsize': 6.4, 'color': PALETTE['dsigma'],
                        'xy': (0.03, 0.965)},
         'legend': {'show': True, 'loc': 'lower left', 'fontsize': 6.6,
                    'frameon': True, 'framealpha': 0.92, 'ncol': 1},
@@ -1166,7 +1271,7 @@ def plot_cs_tys(m, ax, style=None, grain_styles=None, lim=None, title=None,
         c = st[key]['centroid']
         if not mask.any():
             continue
-        cen[key] = (float(p[mask, 0].mean()), float(p[mask, 1].mean()))
+        cen[key] = tuple(float(x) for x in m.class_mean(p, mask))
         if c['show']:
             ax.plot([cen[key][0]], [cen[key][1]], linestyle='none',
                     marker=c['marker'], ms=c['size'], mfc=c['facecolor'],

@@ -1,0 +1,611 @@
+[
+ {
+  "label": "baseline",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.9391427589560695,
+   0.10478209246226418,
+   0.0749565934649374
+  ],
+  "ratio_vm": [
+   1.1225436333009244,
+   0.05740160671730449,
+   0.04106263577903586
+  ],
+  "inplane": {
+   "equibiaxial tension": 109.33307017006469,
+   "uniaxial tension": 180.3500785541423,
+   "pure shear": 211.78412337786958
+  },
+  "vm": {
+   "equibiaxial tension": 232.21210875466232,
+   "uniaxial tension": 243.50017310524532,
+   "pure shear": 260.4433223169046
+  },
+  "colin": {
+   "equibiaxial tension": 0.9952241516666426,
+   "uniaxial tension": 0.9961962380214077,
+   "pure shear": 0.9959297903197537
+  }
+ },
+ {
+  "label": "alpha=0.25",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.7916559266128556,
+   0.10660689492114053,
+   0.07626197850592685
+  ],
+  "ratio_vm": [
+   1.0373982494090845,
+   0.05717459677118998,
+   0.04090024264635882
+  ],
+  "inplane": {
+   "equibiaxial tension": 102.52771596511684,
+   "uniaxial tension": 166.20929532793076,
+   "pure shear": 183.36937730721803
+  },
+  "vm": {
+   "equibiaxial tension": 217.63772937740652,
+   "uniaxial tension": 224.1524664484206,
+   "pure shear": 225.46531233896698
+  },
+  "colin": {
+   "equibiaxial tension": 0.9952425285942968,
+   "uniaxial tension": 0.9964671904253711,
+   "pure shear": 0.9960963094527806
+  }
+ },
+ {
+  "label": "alpha=0.5",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.845515864283571,
+   0.10693904200029694,
+   0.07649958221279937
+  ],
+  "ratio_vm": [
+   1.0687213715493067,
+   0.058283387278819446,
+   0.04169342359326627
+  ],
+  "inplane": {
+   "equibiaxial tension": 108.96720947466474,
+   "uniaxial tension": 178.35049542094768,
+   "pure shear": 200.7870929668631
+  },
+  "vm": {
+   "equibiaxial tension": 231.34487306473608,
+   "uniaxial tension": 240.79533924514436,
+   "pure shear": 246.92051772255067
+  },
+  "colin": {
+   "equibiaxial tension": 0.9957516066394613,
+   "uniaxial tension": 0.9963303242508224,
+   "pure shear": 0.9959224320366346
+  }
+ },
+ {
+  "label": "alpha=2",
+  "target": 330.0,
+  "ratio_inplane": [
+   2.0315071559400493,
+   0.11729689847606052,
+   0.08390914637378982
+  ],
+  "ratio_vm": [
+   1.1751577891159246,
+   0.06314482149539555,
+   0.04517108413301608
+  ],
+  "inplane": {
+   "equibiaxial tension": 109.21267441821871,
+   "uniaxial tension": 179.18712759862498,
+   "pure shear": 221.51872431687448
+  },
+  "vm": {
+   "equibiaxial tension": 232.00215503200735,
+   "uniaxial tension": 241.86053174723347,
+   "pure shear": 272.2920704240579
+  },
+  "colin": {
+   "equibiaxial tension": 0.994351560503304,
+   "uniaxial tension": 0.9958171820839719,
+   "pure shear": 0.9962981306723183
+  }
+ },
+ {
+  "label": "f=0.15",
+  "target": 330.0,
+  "ratio_inplane": [
+   2.4041120818003794,
+   0.20860302695808644,
+   0.14922561594085185
+  ],
+  "ratio_vm": [
+   1.392450079694216,
+   0.14695545898079626,
+   0.10512560245200134
+  ],
+  "inplane": {
+   "equibiaxial tension": 87.89096959656584,
+   "uniaxial tension": 163.01269379226693,
+   "pure shear": 210.2795574705186
+  },
+  "vm": {
+   "equibiaxial tension": 188.8727268291741,
+   "uniaxial tension": 220.46137955057975,
+   "pure shear": 260.96104063694617
+  },
+  "colin": {
+   "equibiaxial tension": 0.9636590295265984,
+   "uniaxial tension": 0.9804526249954115,
+   "pure shear": 0.9867492086678024
+  }
+ },
+ {
+  "label": "f=0.30",
+  "target": 330.0,
+  "ratio_inplane": [
+   2.1529697464492097,
+   0.08504559687561539,
+   0.06083795504736864
+  ],
+  "ratio_vm": [
+   1.2516466715965011,
+   0.04931570654229991,
+   0.035278331247856926
+  ],
+  "inplane": {
+   "equibiaxial tension": 100.56426806094102,
+   "uniaxial tension": 175.10279630566987,
+   "pure shear": 216.30325358111594
+  },
+  "vm": {
+   "equibiaxial tension": 212.83628811076287,
+   "uniaxial tension": 236.05831362048838,
+   "pure shear": 266.15212497896687
+  },
+  "colin": {
+   "equibiaxial tension": 0.9902206617535579,
+   "uniaxial tension": 0.994486088462963,
+   "pure shear": 0.9953342316904352
+  }
+ },
+ {
+  "label": "f=0.60",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.7256410442228636,
+   0.08330723495123414,
+   0.05959440583968607
+  ],
+  "ratio_vm": [
+   0.9973641905276314,
+   0.046678275968078234,
+   0.03339162707256928
+  ],
+  "inplane": {
+   "equibiaxial tension": 117.1045664460357,
+   "uniaxial tension": 186.52210093800835,
+   "pure shear": 201.76483352967995
+  },
+  "vm": {
+   "equibiaxial tension": 248.46904068464784,
+   "uniaxial tension": 250.73497138256275,
+   "pure shear": 247.45691644911977
+  },
+  "colin": {
+   "equibiaxial tension": 0.9980573752364903,
+   "uniaxial tension": 0.998488379591983,
+   "pure shear": 0.9986033266062886
+  }
+ },
+ {
+  "label": "f=0.80",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.747407094453194,
+   0.039197643601592676,
+   0.028040305048176156
+  ],
+  "ratio_vm": [
+   1.0098750627746143,
+   0.022617777266503523,
+   0.016179783165299597
+  ],
+  "inplane": {
+   "equibiaxial tension": 111.3964495471741,
+   "uniaxial tension": 176.42482601164517,
+   "pure shear": 194.64207410282458
+  },
+  "vm": {
+   "equibiaxial tension": 236.44449162070723,
+   "uniaxial tension": 236.22468574664262,
+   "pure shear": 238.76873906112124
+  },
+  "colin": {
+   "equibiaxial tension": 0.9980388543701227,
+   "uniaxial tension": 0.9989092505422553,
+   "pure shear": 0.998385703326325
+  }
+ },
+ {
+  "label": "CG rate x0.5",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.8573436205549165,
+   0.06432559843742597,
+   0.04601576107290846
+  ],
+  "ratio_vm": [
+   1.0748945699178178,
+   0.03635154962566906,
+   0.026004332067457694
+  ],
+  "inplane": {
+   "equibiaxial tension": 132.9235278804434,
+   "uniaxial tension": 213.32636669370103,
+   "pure shear": 246.77430892813135
+  },
+  "vm": {
+   "equibiaxial tension": 282.0819123820948,
+   "uniaxial tension": 287.70607541524487,
+   "pure shear": 303.08630381706854
+  },
+  "colin": {
+   "equibiaxial tension": 0.9976031143544285,
+   "uniaxial tension": 0.9977716442363775,
+   "pure shear": 0.9971658008659382
+  }
+ },
+ {
+  "label": "CG rate x2",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.8962643671737638,
+   0.15980680169087683,
+   0.11431889921065323
+  ],
+  "ratio_vm": [
+   1.1002341104400017,
+   0.08618966389180703,
+   0.06165637128829459
+  ],
+  "inplane": {
+   "equibiaxial tension": 86.85693065715677,
+   "uniaxial tension": 143.90295189669112,
+   "pure shear": 164.17712798932993
+  },
+  "vm": {
+   "equibiaxial tension": 184.6788292662663,
+   "uniaxial tension": 194.41306239821517,
+   "pure shear": 202.68164742214213
+  },
+  "colin": {
+   "equibiaxial tension": 0.9914168332877475,
+   "uniaxial tension": 0.9928130310302624,
+   "pure shear": 0.9920783500420576
+  }
+ },
+ {
+  "label": "UFG rate x0.5",
+  "target": 330.0,
+  "ratio_inplane": [
+   2.0066261519395714,
+   0.12695371313579254,
+   0.09081721543030787
+  ],
+  "ratio_vm": [
+   1.161911764881381,
+   0.0694667569404701,
+   0.049693524312750884
+  ],
+  "inplane": {
+   "equibiaxial tension": 101.90710987533458,
+   "uniaxial tension": 170.4286545609827,
+   "pure shear": 204.11938756410663
+  },
+  "vm": {
+   "equibiaxial tension": 216.45667214077736,
+   "uniaxial tension": 230.2011606528422,
+   "pure shear": 251.11196636523886
+  },
+  "colin": {
+   "equibiaxial tension": 0.9946163877153207,
+   "uniaxial tension": 0.9961259483777034,
+   "pure shear": 0.9955159089382383
+  }
+ },
+ {
+  "label": "UFG rate x2",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.8146208586548684,
+   0.09211293510683649,
+   0.06589362425790317
+  ],
+  "ratio_vm": [
+   1.0498382278993235,
+   0.049620962927507374,
+   0.035496698511106727
+  ],
+  "inplane": {
+   "equibiaxial tension": 124.73732705020488,
+   "uniaxial tension": 198.81336503483732,
+   "pure shear": 226.1139336325356
+  },
+  "vm": {
+   "equibiaxial tension": 264.9253748503519,
+   "uniaxial tension": 268.2379079224164,
+   "pure shear": 277.8960760229179
+  },
+  "colin": {
+   "equibiaxial tension": 0.9960855575878635,
+   "uniaxial tension": 0.9965618806764807,
+   "pure shear": 0.9965141272091215
+  }
+ },
+ {
+  "label": "no hardening",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.7006730071530964,
+   0.045831468271707115,
+   0.032785857338941085
+  ],
+  "ratio_vm": [
+   0.9839284086985209,
+   0.02640020035563536,
+   0.01888556564341295
+  ],
+  "inplane": {
+   "equibiaxial tension": 162.68723376886845,
+   "uniaxial tension": 250.38552870470775,
+   "pure shear": 276.55033325185354
+  },
+  "vm": {
+   "equibiaxial tension": 345.1816116064356,
+   "uniaxial tension": 337.35484256446466,
+   "pure shear": 339.478735861609
+  },
+  "colin": {
+   "equibiaxial tension": 0.9987310104538594,
+   "uniaxial tension": 0.9987504085083809,
+   "pure shear": 0.9977067408405741
+  }
+ },
+ {
+  "label": "tau_UFG=100",
+  "target": 330.0,
+  "ratio_inplane": [
+   2.6632880368701395,
+   0.30466531044553974,
+   0.21794443383691334
+  ],
+  "ratio_vm": [
+   1.5539160665333982,
+   0.17259774141882672,
+   0.12346898627889673
+  ],
+  "inplane": {
+   "equibiaxial tension": 42.73413924115798,
+   "uniaxial tension": 82.57136807883752,
+   "pure shear": 112.42054024927498
+  },
+  "vm": {
+   "equibiaxial tension": 91.05554721619515,
+   "uniaxial tension": 113.46802296207038,
+   "pure shear": 139.90214958631276
+  },
+  "colin": {
+   "equibiaxial tension": 0.9713771998506557,
+   "uniaxial tension": 0.9822865059700421,
+   "pure shear": 0.9843018780137381
+  }
+ },
+ {
+  "label": "tau_UFG=200",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.6945460904355543,
+   0.047651080595728354,
+   0.03408752958111901
+  ],
+  "ratio_vm": [
+   0.9792201633561088,
+   0.027503150360308974,
+   0.0196745685461966
+  ],
+  "inplane": {
+   "equibiaxial tension": 197.57504732632552,
+   "uniaxial tension": 318.3181566761578,
+   "pure shear": 334.71781010122476
+  },
+  "vm": {
+   "equibiaxial tension": 419.20509326858553,
+   "uniaxial tension": 427.7186584556847,
+   "pure shear": 410.3966902596454
+  },
+  "colin": {
+   "equibiaxial tension": 0.9991978027425474,
+   "uniaxial tension": 0.9993873078960858,
+   "pure shear": 0.9988854769402987
+  }
+ },
+ {
+  "label": "m=50",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.918270901083022,
+   0.102605902384824,
+   0.07339984086433575
+  ],
+  "ratio_vm": [
+   1.1099680203185187,
+   0.05527069699346869,
+   0.03953827479208988
+  ],
+  "inplane": {
+   "equibiaxial tension": 108.88703083324,
+   "uniaxial tension": 179.55118420635995,
+   "pure shear": 208.66258017315664
+  },
+  "vm": {
+   "equibiaxial tension": 231.37644923287067,
+   "uniaxial tension": 242.35693100484886,
+   "pure shear": 256.6219603434884
+  },
+  "colin": {
+   "equibiaxial tension": 0.9950770161056518,
+   "uniaxial tension": 0.9961137410007556,
+   "pure shear": 0.9958546280331735
+  }
+ },
+ {
+  "label": "m=10",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.9046835461856397,
+   0.1099121072571989,
+   0.07862638497622565
+  ],
+  "ratio_vm": [
+   1.10274595912387,
+   0.05909111596966216,
+   0.042271237890411255
+  ],
+  "inplane": {
+   "equibiaxial tension": 112.27396408831642,
+   "uniaxial tension": 185.32268931928903,
+   "pure shear": 213.51551014963655
+  },
+  "vm": {
+   "equibiaxial tension": 238.38314453976545,
+   "uniaxial tension": 249.94382228933608,
+   "pure shear": 262.5509766351102
+  },
+  "colin": {
+   "equibiaxial tension": 0.9955305155149384,
+   "uniaxial tension": 0.9964392918096594,
+   "pure shear": 0.9959874594164655
+  }
+ },
+ {
+  "label": "N=512",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.9845317548281454,
+   0.08635244221304846,
+   0.06177281588453695
+  ],
+  "ratio_vm": [
+   1.1453019868195993,
+   0.04832040800125588,
+   0.03456633756301856
+  ],
+  "inplane": {
+   "equibiaxial tension": 109.274898599154,
+   "uniaxial tension": 183.94693658408306,
+   "pure shear": 216.6611382011086
+  },
+  "vm": {
+   "equibiaxial tension": 232.08006281239795,
+   "uniaxial tension": 246.87835619469865,
+   "pure shear": 265.583402669926
+  },
+  "colin": {
+   "equibiaxial tension": 0.9973758455116946,
+   "uniaxial tension": 0.9986425696675342,
+   "pure shear": 0.999148593402095
+  }
+ },
+ {
+  "label": "no lattice rotation",
+  "target": 330.0,
+  "ratio_inplane": [
+   1.9371199497664011,
+   0.10516061566683096,
+   0.07522737265339441
+  ],
+  "ratio_vm": [
+   1.12143044078751,
+   0.05756923036211208,
+   0.04118254651095294
+  ],
+  "inplane": {
+   "equibiaxial tension": 109.34145458427186,
+   "uniaxial tension": 180.41415505364924,
+   "pure shear": 211.57341048022118
+  },
+  "vm": {
+   "equibiaxial tension": 232.22937123789225,
+   "uniaxial tension": 243.5991403910481,
+   "pure shear": 260.1979477727199
+  },
+  "colin": {
+   "equibiaxial tension": 0.9951269492359496,
+   "uniaxial tension": 0.9962468383780188,
+   "pure shear": 0.9958790424908684
+  }
+ },
+ {
+  "label": "sigma_vM=260",
+  "target": 260.0,
+  "ratio_inplane": [
+   1.6148380307943413,
+   0.05967119512284623,
+   0.042686201518651094
+  ],
+  "ratio_vm": [
+   0.9339788050492072,
+   0.032113930944880666,
+   0.022972922279285417
+  ],
+  "inplane": {
+   "equibiaxial tension": 122.02147601592972,
+   "uniaxial tension": 190.81341378465012,
+   "pure shear": 196.9247404425963
+  },
+  "vm": {
+   "equibiaxial tension": 259.0415848052262,
+   "uniaxial tension": 256.87848033872194,
+   "pure shear": 241.8253419725028
+  },
+  "colin": {
+   "equibiaxial tension": 0.9977589664234021,
+   "uniaxial tension": 0.9979898132544605,
+   "pure shear": 0.9973275321881481
+  }
+ },
+ {
+  "label": "sigma_vM=400",
+  "target": 400.0,
+  "ratio_inplane": [
+   2.2346196345888054,
+   0.13793239005173608,
+   0.09867088778054879
+  ],
+  "ratio_vm": [
+   1.2964334835356488,
+   0.07667958147402787,
+   0.05485326815438608
+  ],
+  "inplane": {
+   "equibiaxial tension": 94.02933233720599,
+   "uniaxial tension": 166.14744880028474,
+   "pure shear": 209.54104054029045
+  },
+  "vm": {
+   "equibiaxial tension": 199.7814405125655,
+   "uniaxial tension": 225.79101886590652,
+   "pure shear": 258.34254217252754
+  },
+  "colin": {
+   "equibiaxial tension": 0.9915339488013151,
+   "uniaxial tension": 0.9940563027700671,
+   "pure shear": 0.9933696062957404
+  }
+ }
+]

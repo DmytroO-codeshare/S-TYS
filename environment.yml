@@ -1,0 +1,14 @@
+# conda env create -f environment.yml && conda activate s-tys
+name: s-tys
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.9
+  - numpy>=1.21
+  - scipy>=1.8
+  - matplotlib>=3.5
+  - pytest>=7
+  - jupyterlab
+  - pip
+  - pip:
+      - -e .

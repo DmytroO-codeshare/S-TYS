@@ -1,6 +1,6 @@
-"""Verification tests for the S-TYS cellular-automaton model (thick_yield.py).
+"""Verification tests for the S-TYS cellular automata model (STYS.py).
 
-Run with:   python -m pytest -q test_thick_yield.py
+Run with:   python -m pytest -q test_STYS.py
 Each test checks one property that follows exactly, or within a stated
 tolerance, from the equations of the paper:
 
@@ -15,7 +15,7 @@ import copy
 import numpy as np
 import pytest
 
-import thick_yield as ty
+import STYS as ty
 
 TAU_CG, TAU_UFG = 43.4, 135.0
 PAR = dict(hardening='voce', theta_cg=2.65, gsat_cg=0.270,
@@ -55,7 +55,7 @@ def test_accommodation_modulus():
 
 
 def test_interaction_law_holds_exactly():
-    """Every grain obeys Eq. (1) to round-off.  The automaton evaluates the
+    """Every grain obeys Eq. (1) to round-off.  The cellular automata evaluate the
     local stresses from the plastic strains at the start of each step, so the
     check uses the plastic strains saved just before a (zero-load) step."""
     m = load_vm(build(), UNI, 330.0)
@@ -180,3 +180,23 @@ def test_isotropy_of_random_aggregate():
             S = m.sigma[m.sidx]
             acc.append(vm(S[u].mean(0) - S[~u].mean(0)))
     assert abs(np.mean(a) - np.mean(b)) / np.mean(a) < 0.05
+
+
+# --------------------------------------------------------------- hierarchy
+def test_two_level_hierarchy_equivalent_to_one_level():
+    """With the same L at both levels Eq. (1) telescopes: the grains of a
+    two-level aggregate carry the same stresses as in a one-level aggregate
+    of the same grains.  A different L inside the cells (a_accom2) does
+    change them.  Linear hardening, no lattice rotation, sigma_vM = 200 MPa
+    (at larger flow single grains amplify round-off, docs/USER_GUIDE.md)."""
+    kw = dict(crystal='FCC', ufg_fract=0.43, tau_cg=TAU_CG, tau_ufg=TAU_UFG,
+              C1=3.0, C2=3.0, rotations=False)
+    two = ty.make_model(n_sub=12, depth=2, topology='units', seed=4, **kw)
+    soft = ty.make_model(n_sub=12, depth=2, topology='units', seed=4, a_accom2=0.25, **kw)
+    one = ty.make_model(n_sub=144, seed=4, **kw)
+    one.R, one.is_ufg = two.R.copy(), two.is_ufg.copy()
+    one.tc0_grain = two.tc0_grain.copy()
+    one.tau_c = two.tau_c.copy()
+    S = [load_vm(m, UNI, 200.0).sigma[m.sidx] for m in (one, two, soft)]
+    assert np.abs(S[0] - S[1]).max() < 1e-6        # MPa
+    assert np.abs(S[0] - S[2]).max() > 10.0

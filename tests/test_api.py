@@ -1,6 +1,6 @@
-"""Smoke tests of the public interface of thick_yield.py.
+"""Smoke tests of the public interface of STYS.py.
 
-These do not check physics (test_thick_yield.py does).  They check that every
+These do not check physics (test_STYS.py does).  They check that every
 documented entry point runs and returns objects of the documented shape, so
 that changes in numpy or matplotlib that break the interface are caught.
 """
@@ -9,7 +9,7 @@ import json
 import numpy as np
 import pytest
 
-import thick_yield as ty
+import STYS as ty
 
 BIMODAL = dict(crystal="FCC", n_sub=27, seed=2, ufg_fract=0.4,
                tau_cg=43.4, tau_ufg=135.0, hardening="voce",
@@ -46,6 +46,31 @@ def test_two_level_hierarchy():
     assert np.isclose(m.weight[m.sidx].sum(), 1.0)
     m.load_path(np.diag([1.0, 0, 0]), 200.0)
     assert np.isfinite(m.sigma).all()
+
+
+def test_two_level_topologies():
+    kw = dict(BIMODAL, n_sub=10, depth=2)
+    cs = ty.make_model(topology="core-shell", **kw)
+    assert np.all(cs.level[cs.sidx][cs.is_ufg] == 1) and np.all(cs.level[cs.sidx][~cs.is_ufg] == 2)
+    un = ty.make_model(topology="units", a_accom2=0.5, **kw)
+    assert len(un.sidx) == 100 and un.M2 == pytest.approx(0.5 * un.M)
+    for m in (cs, un):
+        ty.load_path_snapshot(m, np.diag([1.0, 0, 0]), 250.0)
+        st = m.cluster_stats()
+        assert st["ufg"]["volume_fraction"] == pytest.approx(0.4)
+        # volume-weighted means return the applied stress
+        w = m.grain_weights()
+        assert np.allclose(np.tensordot(w, m.sigma[m.sidx], 1), m.sigma[0], atol=1e-8)
+    with pytest.raises(ValueError):
+        ty.make_model(topology="core-shell", **BIMODAL)            # needs depth=2
+
+
+def test_plastic_accommodation_lowers_internal_stress():
+    a, b = (ty.make_model(plastic_accom=p, **BIMODAL) for p in (False, True))
+    for m in (a, b):
+        ty.load_path_snapshot(m, np.diag([1.0, 0, 0]), 300.0)
+    assert 0 < b.accommodation_factor() < 1
+    assert b.cluster_stats()["centroid_dist"] < a.cluster_stats()["centroid_dist"]
 
 
 @pytest.mark.parametrize("texture", ["random", "cube", "goss", "copper"])

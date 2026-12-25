@@ -131,8 +131,7 @@ GitHub Pages does:
 python -m http.server 8000 --directory docs    # then open http://localhost:8000/app/
 ```
 
-The hosted copy is at https://dmytroo-codeshare.github.io/S-TYS/app/ once
-GitHub Pages is switched on (docs/PUBLISHING.md, step 7).
+The hosted copy is at https://dmytroo-codeshare.github.io/S-TYS/app/.
 
 ## Troubleshooting
 

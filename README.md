@@ -125,7 +125,6 @@ Times are for one core of a recent laptop.
   app and the limits of the model.
 * [docs/INSTALL.md](docs/INSTALL.md): build and installation instructions.
 * [paper/README.md](paper/README.md): how to reproduce the numbers of the paper.
-* [docs/PUBLISHING.md](docs/PUBLISHING.md): checklist for a new release.
 * [ai-declaration.md](ai-declaration.md): use of generative AI in this repository.
 
 ## Repository layout
@@ -136,7 +135,7 @@ docs/app/STYS.html     the web app (one file, no installation)
 tests/                 verification tests (physics) and interface tests
 examples/              runnable scripts and a Jupyter notebook
 paper/                 scripts and data that reproduce the paper, with reference results
-docs/                  user guide, installation, publishing checklist, web app
+docs/                  user guide, installation, web app
 ```
 
 ## Reproducing the paper

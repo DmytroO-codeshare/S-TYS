@@ -1,0 +1,46 @@
+{
+  "title": "S-TYS: system of thick yield surfaces for heterostructured polycrystals",
+  "upload_type": "software",
+  "version": "1.1.1",
+  "description": "<p>Hierarchical cellular automata model of a ductile polycrystal with rate-sensitive crystallographic slip and a self-consistent (Kröner-type) grain interaction, in Python (STYS.py) and as a browser app. It computes the thick yield surfaces and internal stress clouds of the constituents of heterostructured materials, the stress partitioning between them and the hetero-deformation-induced back stress. The archive includes the calibration and simulation scripts, the digitised experimental data and the outputs of every simulation of Beygelzimer and Orlov, Scripta Materialia (manuscript SMM-26-1289, under review).</p><p>Web app: https://dmytroo-codeshare.github.io/S-TYS/app/</p>",
+  "creators": [
+    {
+      "name": "Beygelzimer, Yan",
+      "orcid": "0000-0002-1321-8565",
+      "affiliation": "Donetsk Institute for Physics and Engineering named after O.O. Galkin, National Academy of Sciences of Ukraine"
+    },
+    {
+      "name": "Orlov, Dmytro",
+      "orcid": "0000-0002-1115-4609",
+      "affiliation": "Faculty of Engineering (LTH), Lund University, Sweden"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "keywords": [
+    "crystal plasticity",
+    "polycrystal",
+    "heterostructured materials",
+    "harmonic structure",
+    "thick yield surface",
+    "back stress",
+    "self-consistent model",
+    "cellular automata"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1080/01418619908214293",
+      "relation": "isDerivedFrom",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.scriptamat.2022.115186",
+      "relation": "references",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "Generative AI (Claude Opus 5, 5.5 and 5.6, Anthropic) was used under the authors' direction to generate code and documentation; see ai-declaration.md."
+}

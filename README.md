@@ -1,9 +1,9 @@
 # S-TYS: system of thick yield surfaces for heterostructured polycrystals
 
-[![tests](https://github.com/DmytroO-codeshare/s-tys/actions/workflows/tests.yml/badge.svg)](https://github.com/DmytroO-codeshare/s-tys/actions/workflows/tests.yml)
+[![tests](https://github.com/DmytroO-codeshare/S-TYS/actions/workflows/tests.yml/badge.svg)](https://github.com/DmytroO-codeshare/S-TYS/actions/workflows/tests.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Web app](https://img.shields.io/badge/web%20app-open-e4574f.svg)](https://dmytroo-codeshare.github.io/s-tys/app/)
-<!-- After the first Zenodo release, add its DOI badge here (docs/PUBLISHING.md, step 8). -->
+[![Web app](https://img.shields.io/badge/web%20app-open-e4574f.svg)](https://dmytroo-codeshare.github.io/S-TYS/app/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25571611.svg)](https://doi.org/10.5281/zenodo.25571611)
 
 `STYS` is a small Python model of how stress is shared between the
 grains of a ductile polycrystal. Each grain deforms by crystallographic slip.
@@ -19,9 +19,10 @@ two thick yield surfaces. Together they form a **system of thick yield
 surfaces (S-TYS)**. The separation of their stress clouds sets the
 hetero-deformation-induced (HDI) back stress, computed grain by grain.
 
-The model is a cellular automata model. It comes in two forms with the same equations: the Python module
+The model is a cellular automata model. It comes in two forms with the same
+equations: the Python module
 `STYS.py`, for scripted studies, and a **browser app** that needs no
-installation: **https://dmytroo-codeshare.github.io/s-tys/app/**.
+installation: **https://dmytroo-codeshare.github.io/S-TYS/app/**.
 
 ![Thick yield surfaces and internal stress clouds of harmonic-structure Ni](docs/img/cs_tys_uniaxial.png)
 
@@ -52,7 +53,7 @@ that reproduce the paper.
 ## Install
 
 ```bash
-git clone https://github.com/DmytroO-codeshare/s-tys.git
+git clone https://github.com/DmytroO-codeshare/S-TYS.git
 cd s-tys
 python -m pip install -e ".[plot,test]"
 python -m pytest            # 33 tests, about 20 s
@@ -89,7 +90,7 @@ interactive notebook, with every option of the model and of the plots, is
 
 [`docs/app/STYS.html`](docs/app/STYS.html) is a single HTML file with the
 model in JavaScript. Open it in any modern browser, offline, or use the
-hosted copy at https://dmytroo-codeshare.github.io/s-tys/app/. It has four
+hosted copy at https://dmytroo-codeshare.github.io/S-TYS/app/. It has four
 tabs: tension curves (with the constituent stresses and the in-situ data of
 the paper), offset yield loci, the thick yield surfaces with the stress
 clouds under radial loading, and pole figures. The button "Paper parameters"
@@ -124,7 +125,7 @@ Times are for one core of a recent laptop.
   app and the limits of the model.
 * [docs/INSTALL.md](docs/INSTALL.md): build and installation instructions.
 * [paper/README.md](paper/README.md): how to reproduce the numbers of the paper.
-* [docs/PUBLISHING.md](docs/PUBLISHING.md): checklist for the GitHub and Zenodo deposit.
+* [docs/PUBLISHING.md](docs/PUBLISHING.md): checklist for a new release.
 * [ai-declaration.md](ai-declaration.md): use of generative AI in this repository.
 
 ## Repository layout
@@ -160,8 +161,9 @@ If you use this code, please cite the paper and the model it implements:
   Rheology in Heterostructured Materials*, Scripta Materialia (under review,
   manuscript SMM-26-1289).
 * Y. Beygelzimer, D. Orlov, *S-TYS: system of thick yield surfaces for
-  heterostructured polycrystals*, version 1.1.0, Zenodo (2026). DOI: to be
-  added at the first release.
+  heterostructured polycrystals*, Zenodo (2026).
+  https://doi.org/10.5281/zenodo.25571611 (all versions; the record also lists a DOI for each
+  release).
 * Y.E. Beygelzimer, A.V. Spuskanyuk, The thick yield surface: idea and
   approach for investigating its structure, *Philosophical Magazine A* 79
   (1999) 2437-2459. https://doi.org/10.1080/01418619908214293
@@ -187,4 +189,4 @@ direction to generate the code and documentation; see
 ## Contact
 
 Dmytro Orlov, Lund University (LTH), Sweden. Questions and bug reports:
-please open an [issue](https://github.com/DmytroO-codeshare/s-tys/issues).
+please open an [issue](https://github.com/DmytroO-codeshare/S-TYS/issues).

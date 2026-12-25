@@ -1,0 +1,47 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python-version: ["3.9", "3.11", "3.13"]
+        include:
+          - os: windows-latest
+            python-version: "3.13"
+          - os: macos-latest
+            python-version: "3.13"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - uses: actions/setup-node@v4        # for the web-app test
+        with:
+          node-version: "20"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[all]"
+      - name: Verification tests
+        run: python -m pytest
+      - name: Smoke-run the examples
+        env:
+          MPLBACKEND: Agg
+          STYS_QUICK: "1"
+        run: |
+          python examples/01_single_phase_taylor_factor.py
+          python examples/02_harmonic_structure_tension.py
+          python examples/03_thick_yield_surfaces.py
+          python examples/04_loading_paths.py
+          python examples/05_yield_locus_probe.py
+      - name: Calibration check (rms 11.17 MPa)
+        run: python paper/calibrate_voce.py check

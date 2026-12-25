@@ -22,7 +22,7 @@ The continuous-integration workflow also runs the tests on Python 3.9 and
 ## Option 1: pip, editable install (recommended)
 
 ```bash
-git clone https://github.com/DmytroO-codeshare/s-tys.git
+git clone https://github.com/DmytroO-codeshare/S-TYS.git
 cd s-tys
 python -m venv .venv
 source .venv/bin/activate            # Windows: .venv\Scripts\activate
@@ -40,7 +40,7 @@ without reinstalling.
 ## Option 2: conda
 
 ```bash
-git clone https://github.com/DmytroO-codeshare/s-tys.git
+git clone https://github.com/DmytroO-codeshare/S-TYS.git
 cd s-tys
 conda env create -f environment.yml
 conda activate s-tys
@@ -55,7 +55,7 @@ conda-forge into a folder inside the repository, and defines short commands
 for the common jobs.
 
 ```bash
-git clone https://github.com/DmytroO-codeshare/s-tys.git
+git clone https://github.com/DmytroO-codeshare/S-TYS.git
 cd s-tys
 pixi run test               # first run creates the environment and pixi.lock
 pixi run examples
@@ -87,8 +87,8 @@ adds `src` to pytest's path.
 
 ```bash
 python -m pip install build
-python -m build                      # writes dist/s_tys-1.1.0.tar.gz and .whl
-python -m pip install dist/s_tys-1.1.0-py3-none-any.whl
+python -m build                      # writes dist/s_tys-1.1.1.tar.gz and .whl
+python -m pip install dist/s_tys-1.1.1-py3-none-any.whl
 ```
 
 The wheel contains only `STYS.py`; examples, tests and paper scripts
@@ -131,7 +131,7 @@ GitHub Pages does:
 python -m http.server 8000 --directory docs    # then open http://localhost:8000/app/
 ```
 
-The hosted copy is at https://dmytroo-codeshare.github.io/s-tys/app/ once
+The hosted copy is at https://dmytroo-codeshare.github.io/S-TYS/app/ once
 GitHub Pages is switched on (docs/PUBLISHING.md, step 7).
 
 ## Troubleshooting

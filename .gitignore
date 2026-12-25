@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Pixi environments (keep pixi.lock under version control)
+.pixi/
+
+# Outputs written by the examples and the paper scripts
+examples/output/
+paper/sims/
+paper/figures/
+paper/gridv.json
+paper/best_voce.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,14 +1,21 @@
 # Citation metadata, read by GitHub ("Cite this repository").
 # Zenodo reads .zenodo.json instead; keep the two files in step.
-# After Zenodo assigns DOIs, add them under "identifiers" (see docs/PUBLISHING.md).
 cff-version: 1.2.0
 message: "If you use this software, please cite the paper and the software as below."
 title: "S-TYS: system of thick yield surfaces for heterostructured polycrystals"
-version: 1.1.0
+version: 1.1.1
+doi: 10.5281/zenodo.25571611
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25571611
+    description: All versions
+  - type: doi
+    value: 10.5281/zenodo.25571612
+    description: Version 1.1.0 (tag S-TYS)
 date-released: "2026-12-23"
 license: MIT
-repository-code: "https://github.com/DmytroO-codeshare/s-tys"
-url: "https://dmytroo-codeshare.github.io/s-tys/app/"
+repository-code: "https://github.com/DmytroO-codeshare/S-TYS"
+url: "https://dmytroo-codeshare.github.io/S-TYS/app/"
 abstract: >-
   Hierarchical cellular automata model of a ductile polycrystal with
   rate-sensitive crystallographic slip and a self-consistent (Kroner-type)

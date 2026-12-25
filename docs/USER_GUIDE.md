@@ -387,7 +387,7 @@ option.
 
 `docs/app/STYS.html` is the model in JavaScript, in one HTML file. It runs
 in any modern browser without installation or a network connection. The
-hosted copy is at https://dmytroo-codeshare.github.io/s-tys/app/.
+hosted copy is at https://dmytroo-codeshare.github.io/S-TYS/app/.
 
 **Same model.** The app implements Eqs. (G1) to (G8) with the defaults of
 Section 3: the same slip systems, rate sensitivity, stability cap,

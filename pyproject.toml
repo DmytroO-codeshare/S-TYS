@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "s-tys"
-version = "1.1.0"
+version = "1.1.1"
 description = "System of thick yield surfaces (S-TYS): a hierarchical cellular automata model of stress partitioning in heterostructured polycrystals"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -41,10 +41,10 @@ notebook = ["matplotlib>=3.5", "jupyter"]
 all = ["scipy>=1.8", "matplotlib>=3.5", "pytest>=7", "jupyter"]
 
 [project.urls]
-Homepage = "https://github.com/DmytroO-codeshare/s-tys"
-Documentation = "https://github.com/DmytroO-codeshare/s-tys/blob/main/docs/USER_GUIDE.md"
-"Web app" = "https://dmytroo-codeshare.github.io/s-tys/app/"
-Issues = "https://github.com/DmytroO-codeshare/s-tys/issues"
+Homepage = "https://github.com/DmytroO-codeshare/S-TYS"
+Documentation = "https://github.com/DmytroO-codeshare/S-TYS/blob/main/docs/USER_GUIDE.md"
+"Web app" = "https://dmytroo-codeshare.github.io/S-TYS/app/"
+Issues = "https://github.com/DmytroO-codeshare/S-TYS/issues"
 
 [tool.setuptools]
 package-dir = { "" = "src" }

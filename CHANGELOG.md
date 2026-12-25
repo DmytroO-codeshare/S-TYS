@@ -3,7 +3,24 @@
 All notable changes to this project are listed here. Versions follow
 [semantic versioning](https://semver.org/).
 
+## [1.1.1] - 2026-12-23
+
+Metadata only. The model, the scripts, the tests and all results are those of
+1.1.0.
+
+### Added
+- Zenodo DOI in `README.md` and `CITATION.cff`: https://doi.org/10.5281/zenodo.25571611
+  for all versions, https://doi.org/10.5281/zenodo.25571612 for 1.1.0.
+
+### Changed
+- Links follow the name of the repository, `S-TYS`.
+
+### Removed
+- `.DS_Store` files.
+
 ## [1.1.0] - 2026-12-23
+
+First public release, published on GitHub and Zenodo with the tag `S-TYS`.
 
 Accompanies the final revision R1 of manuscript SMM-26-1289. No result of
 release 1.0.0 changes: one-level models give bit-identical grain stresses.

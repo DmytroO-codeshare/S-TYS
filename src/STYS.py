@@ -1,5 +1,5 @@
 """
-STYS.py  (package s-tys, version 1.1.0)
+STYS.py  (package s-tys, version 1.1.1)
 =======================================
 Cellular-automata model of a ductile polycrystal: the system of thick yield
 surfaces (S-TYS) and the internal stress clouds (ISC) of its constituents.
@@ -39,7 +39,7 @@ the ISC is the set of stress points of all simple cells.
 from __future__ import annotations
 import numpy as np
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 
 # Colours and symbols, the same as in the figures of the paper:
 # CG blue circles, UFG orange triangles, macroscopic stress black squares,

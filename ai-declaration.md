@@ -18,7 +18,7 @@ in this repository. The AI is not an author.
 | item | value |
 |---|---|
 | tool | Claude, a large language model by Anthropic |
-| models | Claude Opus 5, Claude Opus 5.5 and Claude Opus 5.6 |
+| models | Claude Opus 5 and 5.6 |
 | access | claude.ai, with code execution |
 | period | 2026, from the first version of the code to this release |
 
@@ -34,28 +34,7 @@ Under the authors' direction, the AI:
   source data;
 * wrote the documentation, the examples, the notebook, the packaging and
   continuous-integration files, and the first draft of this declaration;
-* for release 1.0.0: found and fixed one defect in `src/STYS.py`
-  (`hardening_parameters()` under NumPy 2, see CHANGELOG.md), brought the
-  web app into line with the Python model (per-constituent Voce hardening,
-  the calibrated parameters, thick-yield-surface bands), and wrote the test
-  that compares the two codes;
-* for release 1.1.0: renamed the module to `STYS`, merged the plot-style
-  controls of an earlier version into the web app and the notebook, added the
-  two-level arrangements and the plastic-accommodation option, and wrote
-  `paper/two_level_and_robustness.py` and `paper/make_figures.py`, which
-  draws the data figures of the paper from the model and the stored results.
 
-## What the AI did not do
-
-* It did not generate experimental data. The only measurements in the
-  repository are those of Sjögren-Levin et al., *Scripta Mater.* 226 (2023)
-  115186, https://doi.org/10.1016/j.scriptamat.2022.115186. **The data were
-  digitised from that publication by Dmytro Orlov.**
-* It did not choose the scientific question, the model concept, the material
-  or the interpretation of the results. The model implements the
-  thick-yield-surface approach of Y.E. Beygelzimer and A.V. Spuskanyuk,
-  *Philos. Mag. A* 79 (1999) 2437-2459,
-  https://doi.org/10.1080/01418619908214293.
 
 ## How the output was checked
 

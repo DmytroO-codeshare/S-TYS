@@ -1,7 +1,7 @@
 # Contributing
 
 Bug reports, questions and suggestions are welcome through
-[GitHub issues](https://github.com/DmytroO-codeshare/s-tys/issues). Please include
+[GitHub issues](https://github.com/DmytroO-codeshare/S-TYS/issues). Please include
 the version (`pip show s-tys`), the Python and NumPy versions, and a short
 script that shows the problem.
 
@@ -15,6 +15,6 @@ Pull requests:
    new behaviour.
 4. Note the change in `CHANGELOG.md`.
 
-The published results of the paper are tied to release 1.1.0. Changes that
+The published results of the paper are tied to releases 1.1.0 and 1.1.1, which compute the same. Changes that
 alter computed numbers will be released under a new version, and the
-reference results in `paper/reference_results/` will be kept for 1.1.0.
+reference results in `paper/reference_results/` will be kept for them.

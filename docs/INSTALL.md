@@ -17,7 +17,7 @@ which is optional.
 
 Tested with Python 3.13, NumPy 2.5, SciPy 1.18 and Matplotlib 3.11 on Linux.
 The continuous-integration workflow also runs the tests on Python 3.9 and
-3.11 (Linux) and 3.13 (Windows, macOS).
+3.11 (Linux) and 3.13 (Linux, Windows).
 
 ## Option 1: pip, editable install (recommended)
 

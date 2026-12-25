@@ -3,7 +3,7 @@
 All notable changes to this project are listed here. Versions follow
 [semantic versioning](https://semver.org/).
 
-## [1.1.1] - 2026-12-23
+## [1.1.1] - 2026-12-26
 
 Metadata only. The model, the scripts, the tests and all results are those of
 1.1.0.

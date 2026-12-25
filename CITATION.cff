@@ -12,7 +12,7 @@ identifiers:
   - type: doi
     value: 10.5281/zenodo.25571612
     description: Version 1.1.0 (tag S-TYS)
-date-released: "2026-12-23"
+date-released: "2026-12-26"
 license: MIT
 repository-code: "https://github.com/DmytroO-codeshare/S-TYS"
 url: "https://dmytroo-codeshare.github.io/S-TYS/app/"

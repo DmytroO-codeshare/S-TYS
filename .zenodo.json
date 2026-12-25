@@ -42,5 +42,5 @@
       "scheme": "doi"
     }
   ],
-  "notes": "Generative AI (Claude Opus 5, 5.5 and 5.6, Anthropic) was used under the authors' direction to generate code and documentation; see ai-declaration.md."
+  "notes": "Generative AI (Claude Opus 5 and 5.6, Anthropic) was used under the authors' direction to generate code and documentation; see ai-declaration.md."
 }
